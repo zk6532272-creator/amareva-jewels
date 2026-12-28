@@ -72,6 +72,19 @@
     card.addEventListener("click", e => { if (!e.target.closest("a,button")) open(selected, photo); });
     return card;
   }
+  let catalogue = [], catalogueSettings, audience = "All";
+  const filters = [...document.querySelectorAll(".collection-filters button")];
+  function renderCollection() {
+    const products = audience === "All" ? catalogue : catalogue.filter(p => p.audience === audience);
+    grid.replaceChildren(...products.map(product => productCard(product, catalogueSettings)));
+    empty.textContent = audience === "All" ? "Our collection is being updated. Please check back soon." : "No " + audience + " pieces are available in the collection yet.";
+    empty.hidden = products.length > 0;
+  }
+  filters.forEach(button => button.addEventListener("click", () => {
+    audience = button.dataset.audience;
+    filters.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    if (catalogueSettings) renderCollection();
+  }));
   async function loadCatalogue() {
     empty.hidden = true;
     try {
@@ -87,8 +100,7 @@
         const instagram = document.querySelector(".text-link");
         if (instagram) instagram.href = "https://www.instagram.com/" + settings.instagram + "/";
       }
-      grid.replaceChildren(...products.map(product => productCard(product, settings)));
-      empty.textContent = "Our collection is being updated. Please check back soon."; empty.hidden = products.length > 0;
+      catalogue = products; catalogueSettings = settings; renderCollection();
     } catch {
       grid.replaceChildren(); empty.textContent = "Our collection is temporarily unavailable. Please contact us on WhatsApp or try again later."; empty.hidden = false;
     }
