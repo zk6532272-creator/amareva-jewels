@@ -85,6 +85,15 @@
     filters.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
     if (catalogueSettings) renderCollection();
   }));
+  document.querySelectorAll("[data-style-audience]").forEach(card => {
+    card.addEventListener("click", () => {
+      const filter = filters.find(button => button.dataset.audience === card.dataset.styleAudience);
+      if (!filter) return;
+      filter.click();
+      document.getElementById("collection-products").scrollIntoView({ block: "start" });
+      filter.focus({ preventScroll: true });
+    });
+  });
   async function loadCatalogue() {
     empty.hidden = true;
     try {
