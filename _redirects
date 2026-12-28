@@ -1,0 +1,12 @@
+/product/* / 301
+/product / 301
+/product-category/* / 301
+/product-tag/* / 301
+/shop / 301
+/shop/ / 301
+/cart / 301
+/cart/ / 301
+/checkout / 301
+/checkout/ / 301
+/my-account / 301
+/my-account/* / 301
